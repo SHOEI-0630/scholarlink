@@ -67,9 +67,11 @@ create policy "Students can manage their own profile." on student_profiles
   for all using ((select auth.uid()) = id);
 
 -- Scholarships
+-- 統合テーブル: ScholarLink(企業登録) と スカラシップナビ(学生検索) で共有する。
+-- 企業はScholarLinkで登録し、status='active' のものがスカラシップナビの検索結果に出る。
 create table scholarships (
   id uuid default gen_random_uuid() primary key,
-  company_id uuid references profiles(id) on delete cascade,
+  company_id uuid references profiles(id) on delete set null,
   name text not null,
   amount text not null,
   description text,
@@ -77,16 +79,41 @@ create table scholarships (
   application_start date,
   deadline date,
   status text default 'active' check (status in ('draft', 'active', 'closed')),
-  created_at timestamptz default now()
+
+  -- スカラシップナビ(検索サイト)用の表示・絞り込みフィールド
+  organization      text not null default '',
+  organization_type text not null default '民間企業',
+  duration          text not null default '',
+  url               text not null default '',
+  target_school_types  text[] not null default '{}',
+  target_grades        text[] not null default '{}',
+  gpa_requirement      text,
+  income_requirement   text,
+  region               text[],
+  research_field       text[],
+  major_field          text,
+  nationality_required boolean not null default false,
+  study_abroad_required boolean not null default false,
+  selection_methods    text[] not null default '{}',
+  can_combine          boolean not null default false,
+  has_employment_condition boolean not null default false,
+  required_documents   jsonb not null default '[]',
+
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
 );
 
 alter table scholarships enable row level security;
 
+-- スカラシップナビ(未ログインの学生)からも公開中の奨学金を読めるようにする
 create policy "Active scholarships are viewable by everyone." on scholarships
   for select using (status = 'active' or company_id = (select auth.uid()));
 
 create policy "Companies can manage their own scholarships." on scholarships
   for all using (company_id = (select auth.uid()));
+
+create index if not exists idx_scholarships_deadline on scholarships(deadline);
+create index if not exists idx_scholarships_school_types on scholarships using gin(target_school_types);
 
 -- Applications
 create table applications (
@@ -250,3 +277,28 @@ create index on conversations(student_id);
 create index on conversations(company_id);
 create index on scouts(student_id);
 create index on scouts(company_id);
+
+-- scholarships.updated_at を自動更新
+create or replace function update_updated_at()
+returns trigger language plpgsql as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+create trigger scholarships_updated_at
+  before update on scholarships
+  for each row execute function update_updated_at();
+
+-- スカラシップナビ(検索サイト)が学生の応募を匿名で作成できるようにする補助。
+-- 学生がスカラシップナビ側でSupabase authを持たないため、applicant_name 等を保持する任意カラム。
+alter table applications add column if not exists applicant_name text;
+alter table applications add column if not exists applicant_email text;
+alter table applications add column if not exists source text default 'scholarlink';
+-- student_id を任意化(スカラシップナビからの匿名応募を許容)
+alter table applications alter column student_id drop not null;
+
+-- スカラシップナビからの応募(未ログイン)を受け付けるポリシー
+create policy "Anyone can apply via navi." on applications
+  for insert with check (source = 'navi');

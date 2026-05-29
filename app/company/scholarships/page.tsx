@@ -1,51 +1,6 @@
-import { Award, Plus, Edit, Eye, Users, Calendar, ToggleLeft, BarChart3 } from "lucide-react";
-
-const scholarships = [
-  {
-    id: "1",
-    name: "未来テック奨学プログラム 2026",
-    amount: "月額5万円",
-    applicants: 23,
-    selected: 0,
-    status: "active",
-    deadline: "2026-06-30",
-    start: "2026-04-01",
-    description: "理工系・情報系学生を対象とした奨学金プログラム",
-  },
-  {
-    id: "2",
-    name: "エンジニア育成奨学金 2026",
-    amount: "月額7万円",
-    applicants: 11,
-    selected: 2,
-    status: "active",
-    deadline: "2026-08-31",
-    start: "2026-06-01",
-    description: "ソフトウェアエンジニアを目指す学生への奨学金",
-  },
-  {
-    id: "3",
-    name: "デザイン人材奨学プログラム",
-    amount: "月額4万円",
-    applicants: 0,
-    selected: 0,
-    status: "draft",
-    deadline: "2026-10-31",
-    start: "2026-07-01",
-    description: "UI/UXデザインを学ぶ学生の支援",
-  },
-  {
-    id: "4",
-    name: "未来テック奨学プログラム 2025",
-    amount: "月額5万円",
-    applicants: 34,
-    selected: 3,
-    status: "closed",
-    deadline: "2025-06-30",
-    start: "2025-04-01",
-    description: "理工系・情報系学生を対象とした奨学金プログラム（2025年度）",
-  },
-];
+import { Award, Eye, Users, Calendar, ToggleLeft, BarChart3, Edit } from "lucide-react";
+import { getScholarships } from "@/lib/data/scholarships";
+import { CreateScholarshipButton } from "./scholarships-client";
 
 const statusConfig = {
   active: { label: "募集中", color: "bg-green-100 text-green-700" },
@@ -53,7 +8,9 @@ const statusConfig = {
   closed: { label: "終了", color: "bg-gray-100 text-gray-600" },
 };
 
-export default function CompanyScholarshipsPage() {
+export default async function CompanyScholarshipsPage() {
+  const scholarships = await getScholarships();
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -61,10 +18,7 @@ export default function CompanyScholarshipsPage() {
           <h1 className="text-2xl font-bold text-gray-900">奨学金管理</h1>
           <p className="text-gray-500 text-sm mt-1">あなたの会社の奨学金プログラム</p>
         </div>
-        <button className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
-          <Plus className="w-4 h-4" />
-          新規奨学金を作成
-        </button>
+        <CreateScholarshipButton />
       </div>
 
       {/* Stats */}
@@ -115,7 +69,7 @@ export default function CompanyScholarshipsPage() {
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Calendar className="w-4 h-4 text-gray-400" />
-                      締切 {s.deadline}
+                      締切 {s.deadline ?? "未定"}
                     </div>
                   </div>
                 </div>

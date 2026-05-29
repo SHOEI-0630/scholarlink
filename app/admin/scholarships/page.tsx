@@ -1,14 +1,5 @@
 import { Award, Plus, Search, Filter, Building2, Calendar, Users, Edit, Eye, ToggleLeft } from "lucide-react";
-
-const scholarships = [
-  { id: "1", name: "未来テック奨学プログラム 2026", company: "株式会社未来テック", amount: "月額5万円", applicants: 23, status: "active", deadline: "2026-06-30", start: "2026-04-01" },
-  { id: "2", name: "山田財団 理工学生奨学金", company: "山田財団", amount: "年額60万円", applicants: 18, status: "active", deadline: "2026-07-15", start: "2026-05-01" },
-  { id: "3", name: "グローバル人材育成奨学金", company: "国際教育財団", amount: "月額8万円", applicants: 31, status: "active", deadline: "2026-06-15", start: "2026-03-01" },
-  { id: "4", name: "STEM女性リーダー奨学金", company: "株式会社ダイバーシティ推進機構", amount: "月額6万円", applicants: 15, status: "active", deadline: "2026-08-01", start: "2026-04-01" },
-  { id: "5", name: "AI人材育成奨学プログラム", company: "AI研究所", amount: "月額10万円", applicants: 8, status: "active", deadline: "2026-09-30", start: "2026-05-15" },
-  { id: "6", name: "地方創生奨学金 2025", company: "地域振興財団", amount: "年額48万円", applicants: 42, status: "closed", deadline: "2025-12-31", start: "2025-09-01" },
-  { id: "7", name: "文系学生特別奨学金", company: "文化振興会", amount: "月額4万円", applicants: 0, status: "draft", deadline: "2026-10-31", start: "2026-06-01" },
-];
+import { getScholarships } from "@/lib/data/scholarships";
 
 const statusConfig = {
   active: { label: "募集中", color: "bg-green-100 text-green-700" },
@@ -16,7 +7,9 @@ const statusConfig = {
   draft: { label: "下書き", color: "bg-yellow-100 text-yellow-700" },
 };
 
-export default function AdminScholarshipsPage() {
+export default async function AdminScholarshipsPage() {
+  const scholarships = await getScholarships();
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -90,7 +83,7 @@ export default function AdminScholarshipsPage() {
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-2 text-sm text-gray-600">
                         <Building2 className="w-3.5 h-3.5 text-gray-400" />
-                        {s.company}
+                        {s.organization}
                       </div>
                     </td>
                     <td className="px-4 py-4">
@@ -105,7 +98,7 @@ export default function AdminScholarshipsPage() {
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-1.5 text-sm text-gray-600">
                         <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                        {s.deadline}
+                        {s.deadline ?? "未定"}
                       </div>
                     </td>
                     <td className="px-4 py-4">
