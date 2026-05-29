@@ -2,9 +2,18 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { GraduationCap, Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 
+// Supabaseが設定されているか(クライアント側で判定)
+const hasSupabase = Boolean(
+  process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+);
+
 export default function LoginPage() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -12,6 +21,11 @@ export default function LoginPage() {
   // TODO: Connect to Supabase auth
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!hasSupabase) {
+      // デモモード: Supabase未接続時はそのまま管理者ダッシュボードへ
+      router.push("/admin");
+      return;
+    }
     // const supabase = createClient()
     // const { error } = await supabase.auth.signInWithPassword({ email, password })
     // if (!error) router.push('/admin')
