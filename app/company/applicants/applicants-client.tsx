@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { ChevronDown, MessageSquare, User } from "lucide-react";
 import type { Application } from "@/lib/data/applications";
 
@@ -26,9 +26,8 @@ export function ApplicantsTable({ applicants }: { applicants: Application[] }) {
         const status = statusConfig[a.status] ?? statusConfig.applied;
         const isExpanded = expandedId === a.id;
         return (
-          <>
+          <Fragment key={a.id}>
             <tr
-              key={a.id}
               className="hover:bg-gray-50/50 transition-colors cursor-pointer"
               onClick={() => setExpandedId(isExpanded ? null : a.id)}
             >
@@ -77,7 +76,7 @@ export function ApplicantsTable({ applicants }: { applicants: Application[] }) {
               </td>
             </tr>
             {isExpanded && (
-              <tr key={`${a.id}-expand`}>
+              <tr>
                 <td colSpan={5} className="bg-purple-50/30 px-5 py-4">
                   <div className="grid grid-cols-3 gap-6">
                     <div>
@@ -108,7 +107,7 @@ export function ApplicantsTable({ applicants }: { applicants: Application[] }) {
                 </td>
               </tr>
             )}
-          </>
+          </Fragment>
         );
       })}
     </tbody>

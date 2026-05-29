@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Search, Filter, ChevronDown, ChevronUp, Clock, CheckCircle, XCircle, AlertCircle } from "lucide-react";
 import type { Application } from "@/lib/data/applications";
 
@@ -84,9 +84,8 @@ export function ApplicationsView({ applications }: { applications: Application[]
                 const status = statusConfig[app.status as keyof typeof statusConfig] ?? statusConfig.applied;
                 const isExpanded = expandedId === app.id;
                 return (
-                  <>
+                  <Fragment key={app.id}>
                     <tr
-                      key={app.id}
                       className="hover:bg-gray-50/50 transition-colors cursor-pointer"
                       onClick={() => setExpandedId(isExpanded ? null : app.id)}
                     >
@@ -140,7 +139,7 @@ export function ApplicationsView({ applications }: { applications: Application[]
                       </td>
                     </tr>
                     {isExpanded && (
-                      <tr key={`${app.id}-detail`}>
+                      <tr>
                         <td colSpan={5} className="bg-indigo-50/30 px-6 py-4">
                           <div className="grid grid-cols-3 gap-6">
                             <div>
@@ -167,7 +166,7 @@ export function ApplicationsView({ applications }: { applications: Application[]
                         </td>
                       </tr>
                     )}
-                  </>
+                  </Fragment>
                 );
               })}
             </tbody>
