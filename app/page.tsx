@@ -33,10 +33,17 @@ export default function LandingPage() {
             </div>
             <div className="hidden md:flex items-center gap-8">
               <a href="#features" className="text-gray-600 hover:text-indigo-600 transition-colors text-sm font-medium">機能</a>
-              <a href="#for-students" className="text-gray-600 hover:text-indigo-600 transition-colors text-sm font-medium">学生の方へ</a>
               <a href="#for-companies" className="text-gray-600 hover:text-indigo-600 transition-colors text-sm font-medium">企業の方へ</a>
             </div>
             <div className="flex items-center gap-3">
+              <a
+                href={STUDENT_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline text-gray-500 hover:text-indigo-600 text-sm font-medium transition-colors"
+              >
+                学生の方はこちら
+              </a>
               <Link href="/login" className="text-gray-700 hover:text-indigo-600 text-sm font-medium transition-colors">
                 ログイン
               </Link>
@@ -57,7 +64,7 @@ export default function LandingPage() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
               <Star className="w-4 h-4" />
-              <span>日本最大級の奨学金マッチングプラットフォーム</span>
+              <span>企業と学生をつなぐ奨学金管理プラットフォーム</span>
             </div>
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               奨学金で、<br />
