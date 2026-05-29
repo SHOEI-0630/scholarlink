@@ -6,17 +6,9 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { GraduationCap, Building2, Shield, Mail, Lock, User, Eye, EyeOff, ArrowRight, CheckCircle } from "lucide-react";
 
-type Role = "student" | "company" | "admin";
+type Role = "company" | "admin";
 
 const roles = [
-  {
-    id: "student" as Role,
-    label: "学生",
-    desc: "奨学金を探して応募する",
-    icon: <GraduationCap className="w-6 h-6" />,
-    color: "border-indigo-400 bg-indigo-50 text-indigo-700",
-    selectedColor: "border-indigo-500 bg-indigo-100 ring-2 ring-indigo-300",
-  },
   {
     id: "company" as Role,
     label: "企業・団体",
@@ -37,7 +29,8 @@ const roles = [
 
 function RegisterForm() {
   const searchParams = useSearchParams();
-  const initialRole = (searchParams.get("role") as Role) || "student";
+  const requestedRole = searchParams.get("role") as Role | null;
+  const initialRole: Role = requestedRole === "admin" ? "admin" : "company";
   const [selectedRole, setSelectedRole] = useState<Role>(initialRole);
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
@@ -69,7 +62,7 @@ function RegisterForm() {
           {/* Role Selection */}
           <div className="mb-6">
             <p className="text-sm font-medium text-gray-700 mb-3">登録するアカウント種別を選択</p>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {roles.map((role) => (
                 <button
                   key={role.id}

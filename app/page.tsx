@@ -14,6 +14,10 @@ import {
   Shield,
 } from "lucide-react";
 
+// 学生版サイト(スカラシップナビ)のURL。本番では NEXT_PUBLIC_STUDENT_SITE_URL を設定。
+const STUDENT_SITE_URL =
+  process.env.NEXT_PUBLIC_STUDENT_SITE_URL || "http://localhost:3000";
+
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -62,40 +66,30 @@ export default function LandingPage() {
               </span>
             </h1>
             <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-              ScholarLinkは、優秀な学生と志ある企業・団体を繋ぐ奨学金管理プラットフォームです。
+              ScholarLinkは、志ある企業・団体のための奨学金管理プラットフォームです。
               選考管理からコミュニケーションまで、すべてを一元管理。
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href="/register?role=student"
+                href="/register?role=company"
                 className="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-lg shadow-indigo-200"
               >
-                <GraduationCap className="w-5 h-5" />
-                学生として登録する
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/register?role=company"
-                className="flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-800 font-semibold px-8 py-4 rounded-xl transition-all border border-gray-200 shadow-sm"
-              >
-                <Building2 className="w-5 h-5 text-indigo-600" />
+                <Building2 className="w-5 h-5" />
                 企業として登録する
                 <ArrowRight className="w-4 h-4" />
               </Link>
+              <a
+                href={STUDENT_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-800 font-semibold px-8 py-4 rounded-xl transition-all border border-gray-200 shadow-sm"
+              >
+                <GraduationCap className="w-5 h-5 text-indigo-600" />
+                学生版サイトを見る
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
-            <p className="text-sm text-gray-400 mt-4">登録無料・クレジットカード不要</p>
-          </div>
-          <div className="mt-20 grid grid-cols-3 gap-8 max-w-3xl mx-auto">
-            {[
-              { value: "1,200+", label: "登録学生数" },
-              { value: "85社", label: "参加企業・団体" },
-              { value: "¥2.4億", label: "累計奨学金支給額" },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="text-3xl font-bold text-indigo-600">{stat.value}</div>
-                <div className="text-sm text-gray-500 mt-1">{stat.label}</div>
-              </div>
-            ))}
+            <p className="text-sm text-gray-400 mt-4">登録無料</p>
           </div>
         </div>
       </section>
@@ -148,9 +142,9 @@ export default function LandingPage() {
                   </div>
                 ))}
               </div>
-              <Link href="/register?role=student" className="mt-8 inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
-                無料で始める <ArrowRight className="w-4 h-4" />
-              </Link>
+              <a href={STUDENT_SITE_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
+                学生版サイトを見る <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
             <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
               <div className="text-sm font-medium text-gray-500 mb-4">応募中の奨学金</div>
@@ -238,14 +232,14 @@ export default function LandingPage() {
       <section className="py-24 bg-gradient-to-r from-indigo-600 to-purple-600">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">今すぐ始めましょう</h2>
-          <p className="text-indigo-100 mb-8 text-lg">学生も企業も無料登録。奨学金の未来を、一緒に変えていきましょう。</p>
+          <p className="text-indigo-100 mb-8 text-lg">企業・団体の登録は無料。奨学金の未来を、一緒に変えていきましょう。</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/register?role=student" className="flex items-center gap-2 bg-white hover:bg-gray-50 text-indigo-700 font-semibold px-8 py-4 rounded-xl transition-colors w-full sm:w-auto justify-center">
-              <GraduationCap className="w-5 h-5" /> 学生登録
-            </Link>
-            <Link href="/register?role=company" className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-8 py-4 rounded-xl transition-colors border border-indigo-400 w-full sm:w-auto justify-center">
+            <Link href="/register?role=company" className="flex items-center gap-2 bg-white hover:bg-gray-50 text-indigo-700 font-semibold px-8 py-4 rounded-xl transition-colors w-full sm:w-auto justify-center">
               <Building2 className="w-5 h-5" /> 企業登録
             </Link>
+            <a href={STUDENT_SITE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-8 py-4 rounded-xl transition-colors border border-indigo-400 w-full sm:w-auto justify-center">
+              <GraduationCap className="w-5 h-5" /> 学生版サイトを見る
+            </a>
           </div>
         </div>
       </section>

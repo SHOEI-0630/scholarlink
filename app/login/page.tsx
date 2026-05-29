@@ -108,10 +108,9 @@ export default function LoginPage() {
         {/* Demo links */}
         <div className="mt-6 bg-white/70 rounded-xl border border-indigo-100 p-4">
           <p className="text-xs font-medium text-gray-500 mb-3 text-center">デモアカウントで確認</p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {[
               { role: "管理者", href: "/admin", color: "bg-indigo-100 text-indigo-700 hover:bg-indigo-200" },
-              { role: "学生", href: "/student", color: "bg-green-100 text-green-700 hover:bg-green-200" },
               { role: "企業", href: "/company", color: "bg-purple-100 text-purple-700 hover:bg-purple-200" },
             ].map((demo) => (
               <Link
@@ -123,6 +122,14 @@ export default function LoginPage() {
               </Link>
             ))}
           </div>
+          <a
+            href={process.env.NEXT_PUBLIC_STUDENT_SITE_URL || "http://localhost:3000"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 block text-center text-xs font-medium py-2 px-3 rounded-lg bg-green-100 text-green-700 hover:bg-green-200 transition-colors"
+          >
+            学生の方は「スカラシップナビ」へ →
+          </a>
         </div>
       </div>
     </div>
