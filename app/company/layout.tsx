@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { GraduationCap, LayoutDashboard, Award, Users, UserCheck, MessageSquare, Rss, Search, LogOut, Bell, Settings } from "lucide-react";
+import { GraduationCap, LayoutDashboard, BarChart3, Award, Users, UserCheck, MessageSquare, Rss, Search, LogOut, Bell, Settings } from "lucide-react";
 
 const navItems = [
   { href: "/company", icon: LayoutDashboard, label: "ダッシュボード" },
+  { href: "/company/impact", icon: BarChart3, label: "インパクト" },
   { href: "/company/scholarships", icon: Award, label: "奨学金管理" },
   { href: "/company/applicants", icon: Users, label: "応募者管理" },
   { href: "/company/recipients", icon: UserCheck, label: "受給者管理" },
+  { href: "/company/posts", icon: Rss, label: "活動報告" },
   { href: "/company/messages", icon: MessageSquare, label: "メッセージ" },
-  { href: "/company/posts", icon: Rss, label: "投稿管理" },
   { href: "/company/scouts", icon: Search, label: "スカウト" },
 ];
 
@@ -15,7 +16,7 @@ export default function CompanyLayout({ children }: { children: React.ReactNode 
   return (
     <div className="flex h-screen bg-gray-50 overflow-hidden">
       {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 flex flex-col flex-shrink-0">
+      <aside className="w-64 bg-slate-900 flex flex-col flex-shrink-0 print:hidden">
         {/* Logo */}
         <div className="px-6 py-5 border-b border-slate-700/50">
           <Link href="/" className="flex items-center gap-2.5">
@@ -70,9 +71,9 @@ export default function CompanyLayout({ children }: { children: React.ReactNode 
       </aside>
 
       {/* Main */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden print:overflow-visible">
         {/* Top bar */}
-        <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between flex-shrink-0">
+        <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between flex-shrink-0 print:hidden">
           <div />
           <div className="flex items-center gap-4">
             <button className="relative p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
@@ -92,7 +93,7 @@ export default function CompanyLayout({ children }: { children: React.ReactNode 
         </header>
 
         {/* Page content */}
-        <main className="flex-1 overflow-auto p-6">
+        <main className="flex-1 overflow-auto p-6 print:overflow-visible print:p-0">
           {children}
         </main>
       </div>
