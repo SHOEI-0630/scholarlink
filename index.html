@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>行政法 四択トレーニング</title>
+  <meta name="description" content="行政法暗記プリントを四択で練習し、間違えた問題だけを復習できるサイトです。">
+  <style>
+    :root { color-scheme: light; --paper: #f7f3ea; --ink: #1d2430; --line: #d9d1c2; --green: #28705f; --blue: #2f6e9e; --red: #b94a48; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
+    button { font: inherit; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible { outline: 3px solid #f1b34b; outline-offset: 2px; }
+    .top { border-bottom: 1px solid var(--line); background: #fbfaf6; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
+    .hero { display: grid; gap: 18px; }
+    @media (min-width: 920px) { .hero { grid-template-columns: 1fr 520px; align-items: end; } }
+    .eyebrow { margin: 0; color: var(--green); font-size: 14px; font-weight: 800; }
+    h1 { margin: 8px 0 0; font-size: clamp(30px, 4vw, 42px); line-height: 1.2; letter-spacing: 0; }
+    .lead { margin: 12px 0 0; color: #4d5661; line-height: 1.8; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 560px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .stat, .panel, .quiz { border: 1px solid var(--line); border-radius: 8px; background: white; box-shadow: 0 1px 4px rgba(34, 28, 18, .06); }
+    .stat { padding: 12px; }
+    .stat small { display: block; color: #65707d; font-weight: 800; }
+    .stat strong { display: block; margin-top: 4px; font-size: 24px; }
+    .controls { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    @media (min-width: 720px) { .controls { flex-direction: row; justify-content: space-between; } }
+    .segments { display: flex; flex-wrap: wrap; gap: 8px; }
+    .segment { border: 0; border-radius: 8px; padding: 10px 16px; background: #eef1f0; color: #3f4954; font-weight: 800; cursor: pointer; }
+    .segment.active { background: var(--green); color: white; }
+    .layout { display: grid; gap: 18px; max-width: 1120px; margin: 0 auto; padding: 24px 16px; }
+    @media (min-width: 980px) { .layout { grid-template-columns: 1fr 320px; } }
+    .quiz { min-height: 620px; display: flex; flex-direction: column; }
+    .quizHead, .quizFoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #e5ded2; }
+    .quizFoot { border-top: 1px solid #e5ded2; border-bottom: 0; flex-wrap: wrap; }
+    .badge { display: inline-flex; align-items: center; border-radius: 6px; padding: 4px 9px; background: #e4f0ea; color: var(--green); font-weight: 800; }
+    .muted { color: #65707d; }
+    .body { flex: 1; padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+    .label { margin: 0; color: #a85d22; font-weight: 800; font-size: 14px; }
+    .prompt { margin: 8px 0 0; font-size: clamp(20px, 3vw, 26px); line-height: 1.65; letter-spacing: 0; }
+    .choices { display: grid; gap: 12px; }
+    .choice { min-height: 64px; border: 1px solid #d6dce0; border-radius: 8px; background: #fbfcfc; color: var(--ink); padding: 13px 15px; text-align: left; font-weight: 800; line-height: 1.65; cursor: pointer; }
+    .choice:hover { border-color: #7894a9; }
+    .choice.selected { border-color: var(--blue); background: #e8f2f9; }
+    .choice.good { border-color: var(--green); background: #e6f4ed; color: #163f35; }
+    .choice.bad { border-color: var(--red); background: #f8e7e2; color: #7f2e2e; }
+    .num { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; margin-right: 10px; border: 1px solid currentColor; border-radius: 50%; font-size: 14px; }
+    .answer { margin-top: auto; padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: #fbfaf6; line-height: 1.75; }
+    .answer strong.ok { color: var(--green); }
+    .answer strong.ng { color: var(--red); }
+    .btn { border: 1px solid #bdc8cf; border-radius: 8px; background: white; color: #2f4f66; padding: 12px 18px; font-weight: 800; cursor: pointer; }
+    .btn.primary { border-color: var(--green); background: var(--green); color: white; }
+    .btn.check { border-color: var(--blue); color: var(--blue); }
+    .btn.danger { border-color: var(--red); color: #9a3937; }
+    .btn:disabled { cursor: not-allowed; opacity: .5; }
+    .side { display: grid; align-content: start; gap: 14px; }
+    .panel { padding: 16px; }
+    .panel h2 { margin: 0; font-size: 18px; }
+    .panel p { color: #59636f; line-height: 1.7; }
+    .list { display: grid; gap: 8px; max-height: 420px; overflow: auto; padding-right: 4px; }
+    .jump { border: 1px solid #e1e5e8; border-radius: 8px; background: #fbfcfc; padding: 9px 10px; text-align: left; cursor: pointer; }
+    .jump.current { border-color: var(--green); background: #e6f4ed; }
+    .empty { min-height: 420px; display: grid; place-items: center; text-align: center; padding: 32px; }
+  </style>
+</head>
+<body>
+  <section class="top">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">行政法 暗記プリント</p>
+          <h1>四択トレーニング</h1>
+          <p class="lead">PDFのA/B全34問を四択化。間違えた問題だけを保存して、あとで復習できます。</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>正解済み</small><strong id="stat-correct">0/34</strong></div>
+          <div class="stat"><small>復習待ち</small><strong id="stat-wrong" style="color:var(--red)">0</strong></div>
+          <div class="stat"><small>解答数</small><strong id="stat-attempts">0</strong></div>
+          <div class="stat"><small>正答率</small><strong id="stat-accuracy">0%</strong></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="segments" aria-label="出題モード">
+          <button class="segment active" data-mode="all">全部</button>
+          <button class="segment" data-mode="unmastered">未正解</button>
+          <button class="segment" data-mode="wrong">間違いだけ</button>
+        </div>
+        <div class="segments" aria-label="範囲">
+          <button class="segment active" data-unit="all">A+B</button>
+          <button class="segment" data-unit="A">A</button>
+          <button class="segment" data-unit="B">B</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <main class="layout">
+    <section class="quiz" id="quiz"></section>
+    <aside class="side">
+      <section class="panel">
+        <h2>復習リスト</h2>
+        <p>正解すると復習リストから外れます。もう一度弱点だけ回したいときは「間違いだけ」を選びます。</p>
+        <button class="btn danger" id="reset-wrong">間違いリストを空にする</button>
+        <button class="btn" id="reset-all" style="margin-top:8px">全記録リセット</button>
+      </section>
+      <section class="panel">
+        <h2>出題一覧</h2>
+        <div class="list" id="question-list"></div>
+      </section>
+    </aside>
+  </main>
+  <script>
+    const questions = [{"id":"a-1","unit":"A","prompt":"行政機関で働く職員を何というか。","answer":"公務員","choices":["公務員","首長","地方議会議員","オンブズマン"]},{"id":"a-2","unit":"A","prompt":"問1は日本国憲法では「〇〇〇〇〇」であると定められている。〇に入る語。","answer":"全体の奉仕者","choices":["全体の奉仕者","国権の最高機関","民主主義の学校","唯一の立法機関"]},{"id":"a-3","unit":"A","prompt":"幼稚園と保育園など、担当役所が分かれ行政サービス低下の原因となる行政を何というか。","answer":"縦割り行政","choices":["縦割り行政","二元代表制","議院内閣制","統治行政"]},{"id":"a-4","unit":"A","prompt":"地方自治で、住民が市長と地方議会議員の2つの代表を選挙で選ぶ仕組みを何というか。","answer":"二元代表制","choices":["二元代表制","議院内閣制","三権分立","オンブズマン制度"]},{"id":"a-5","unit":"A","prompt":"地方公共団体の行政の長を何というか。","answer":"首長","choices":["首長","公務員","国会議員","官僚制政治モデル"]},{"id":"a-6","unit":"A","prompt":"住民がその地方公共団体に納める税金は何か。","answer":"地方税","choices":["地方税","地方債","国庫支出金","地方交付税交付金"]},{"id":"a-7","unit":"A","prompt":"公営ギャンブルの管轄省庁。競馬、競艇、競輪、オートレース、スポーツ振興くじ、宝くじ。","answer":"競馬=農林水産省、競艇=国土交通省、競輪=経済産業省、オートレース=経済産業省、スポーツ振興くじ=文部科学省、宝くじ=総務省","choices":["競馬=農林水産省、競艇=国土交通省、競輪=経済産業省、オートレース=経済産業省、スポーツ振興くじ=文部科学省、宝くじ=総務省","競馬=総務省、競艇=農林水産省、競輪=文部科学省、オートレース=国土交通省、スポーツ振興くじ=経済産業省、宝くじ=財務省","競馬=文部科学省、競艇=総務省、競輪=国土交通省、オートレース=農林水産省、スポーツ振興くじ=財務省、宝くじ=経済産業省","競馬=経済産業省、競艇=文部科学省、競輪=総務省、オートレース=財務省、スポーツ振興くじ=国土交通省、宝くじ=農林水産省"]},{"id":"a-8","unit":"A","prompt":"都道府県、市町村、特別区を地方自治体、または何というか。","answer":"地方公共団体","choices":["地方公共団体","行政機関","国会","内閣"]},{"id":"a-9","unit":"A","prompt":"被選挙権。都道府県知事は30歳以上、市区町村長と地方議会議員は何歳以上か。","answer":"市区町村長=25歳以上、地方議会議員=25歳以上","choices":["市区町村長=25歳以上、地方議会議員=25歳以上","市区町村長=30歳以上、地方議会議員=25歳以上","市区町村長=25歳以上、地方議会議員=30歳以上","市区町村長=20歳以上、地方議会議員=20歳以上"]},{"id":"a-10","unit":"A","prompt":"地域の重要問題について住民の意思を問うために行われる投票を何というか。","answer":"住民投票","choices":["住民投票","閣議","内閣不信任決議","市町村合併"]},{"id":"a-11","unit":"A","prompt":"地方交付税交付金、国庫支出金、地方債などを何財源というか。","answer":"依存財源","choices":["依存財源","自主財源","地方税","予算"]},{"id":"a-12","unit":"A","prompt":"2000年頃から約10年間で地方公共団体数が大きく減った理由は何が進められたからか。","answer":"市町村合併","choices":["市町村合併","情報公開","三権分立","内閣総辞職"]},{"id":"a-13","unit":"A","prompt":"地方自治は民主主義の原点であることから「民主主義の何」と呼ばれるか。","answer":"民主主義の学校","choices":["民主主義の学校","全体の奉仕者","国権の最高機関","行政管理の5要素"]},{"id":"a-14","unit":"A","prompt":"情報公開法の目的として明記されていないものは何か。","answer":"国民の知る権利","choices":["国民の知る権利","説明責任","公正で民主的な行政","国民の的確な理解と批判"]},{"id":"b-1","unit":"B","prompt":"国家作用の三分法。三権とは何か。","answer":"立法・司法・行政","choices":["立法・司法・行政","計画化・組織化・命令","組織・人事・設備","事実前提・価値前提・統制"]},{"id":"b-2","unit":"B","prompt":"日本国憲法41条。国会は何機関で、何機関か。","answer":"国権の最高機関で、国の唯一の立法機関","choices":["国権の最高機関で、国の唯一の立法機関","行政の最高機関で、国の唯一の司法機関","地方自治の最高機関で、住民投票の実施機関","国の財務機関で、予算原案の作成機関"]},{"id":"b-3","unit":"B","prompt":"管理過程論。管理の5要素は何か。","answer":"計画化・組織化・命令・調整・統制","choices":["計画化・組織化・命令・調整・統制","統治行政・組織・人事・設備・財務","共通の目的・協働する意欲・コミュニケーション","立法・司法・行政・予算・閣議"]},{"id":"b-4","unit":"B","prompt":"行政管理で押さえる5要素は何か。","answer":"統治行政・組織・人事・設備・財務","choices":["統治行政・組織・人事・設備・財務","計画化・組織化・命令・調整・統制","合理的行為者・組織プロセス・政府政治","客観的能率・規範的能率・事実前提・価値前提"]},{"id":"b-5","unit":"B","prompt":"ギューリックが管理過程を頭文字で示した語は何か。","answer":"POSDCoRB（ポスドコルブ）","choices":["POSDCoRB（ポスドコルブ）","オンブズマン","NPM","PDCA"]},{"id":"b-6","unit":"B","prompt":"能率の2分類は何か。","answer":"客観的能率・規範的能率","choices":["客観的能率・規範的能率","事実前提・価値前提","立法・司法","組織・人事"]},{"id":"b-7","unit":"B","prompt":"バーナードの組織成立の3要素は何か。","answer":"共通の目的・協働する意欲・コミュニケーション","choices":["共通の目的・協働する意欲・コミュニケーション","計画化・命令・統制","統治行政・設備・財務","合理的行為者モデル・組織プロセスモデル・政府政治モデル"]},{"id":"b-8","unit":"B","prompt":"意思決定の前提には何と何があるか。","answer":"事実前提・価値前提","choices":["事実前提・価値前提","客観的能率・規範的能率","立法・行政","衆議院・参議院"]},{"id":"b-9","unit":"B","prompt":"没人格性とはどのような行動か。","answer":"機械の歯車のように、主観をはさまず行動すること。","choices":["機械の歯車のように、主観をはさまず行動すること。","住民の意思を投票で問うこと。","国会に対して連帯して責任を負うこと。","地方公共団体数を減らすために合併すること。"]},{"id":"b-10","unit":"B","prompt":"アリソンの3つの政策決定モデルは何か。","answer":"合理的行為者モデル・組織プロセスモデル・政府政治モデル","choices":["合理的行為者モデル・組織プロセスモデル・政府政治モデル","共通の目的・協働する意欲・コミュニケーション","計画化・組織化・命令・調整・統制","統治行政・組織・人事・設備・財務"]},{"id":"b-11","unit":"B","prompt":"オンブズマン制度は1809年にどこの国で導入されたか。","answer":"スウェーデン","choices":["スウェーデン","日本","アメリカ","イギリス"]},{"id":"b-12","unit":"B","prompt":"国の情報公開制度で2001年に施行された法律名は何か。","answer":"行政機関の保有する情報の公開に関する法律","choices":["行政機関の保有する情報の公開に関する法律","地方自治法","国家公務員法","行政手続法"]},{"id":"b-13","unit":"B","prompt":"日本の内閣制度は何制か。","answer":"議院内閣制","choices":["議院内閣制","二元代表制","大統領制","直接民主制"]},{"id":"b-14","unit":"B","prompt":"国会が内閣や行政を統制する最重要手段の一つは何か。","answer":"予算","choices":["予算","地方税","閣議","住民投票"]},{"id":"b-15","unit":"B","prompt":"内閣を辞めさせる決議は、どの院の何決議か。","answer":"衆議院の内閣不信任決議","choices":["衆議院の内閣不信任決議","参議院の内閣信任決議","衆議院の予算決議","参議院の住民投票決議"]},{"id":"b-16","unit":"B","prompt":"内閣不信任決議後の流れ。何決議、何を解散、何を問う、または何か。","answer":"内閣不信任決議、衆議院解散、信任を問う、または総辞職","choices":["内閣不信任決議、衆議院解散、信任を問う、または総辞職","内閣信任決議、参議院解散、予算を問う、または首長辞職","住民投票、地方議会解散、合併を問う、または閣議","予算決議、内閣解散、地方税を問う、または国会閉会"]},{"id":"b-17","unit":"B","prompt":"国会議員の定数。衆議院と参議院はそれぞれ何人か。","answer":"衆議院465人、参議院248人","choices":["衆議院465人、参議院248人","衆議院480人、参議院242人","衆議院248人、参議院465人","衆議院289人、参議院176人"]},{"id":"b-18","unit":"B","prompt":"日本国憲法66条3項。内閣は何に対してどのように責任を負うか。","answer":"国会に対して連帯して責任を負う。","choices":["国会に対して連帯して責任を負う。","裁判所に対して個別に責任を負う。","住民に対して直接責任を負う。","財務省に対して予算責任を負う。"]},{"id":"b-19","unit":"B","prompt":"内閣の意思決定は何によって行われるか。","answer":"閣議","choices":["閣議","住民投票","市町村合併","情報公開"]},{"id":"b-20","unit":"B","prompt":"国の予算原案作成、税の徴収、国債発行などを担当する省庁はどこか。","answer":"財務省","choices":["財務省","総務省","国土交通省","文部科学省"]}];
+    const STORAGE_KEY = "gyoseiho-four-choice-progress-v1";
+    let mode = "all";
+    let unit = "all";
+    let index = 0;
+    let selected = null;
+    let checked = false;
+    let progress = load();
+
+    function load() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return { correctIds: [], wrongIds: [], attempts: {}, misses: {} };
+        const parsed = JSON.parse(saved);
+        return { correctIds: [...new Set(parsed.correctIds || [])], wrongIds: [...new Set(parsed.wrongIds || [])], attempts: parsed.attempts || {}, misses: parsed.misses || {} };
+      } catch {
+        return { correctIds: [], wrongIds: [], attempts: {}, misses: {} };
+      }
+    }
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }
+    function visible() {
+      const correct = new Set(progress.correctIds);
+      const wrong = new Set(progress.wrongIds);
+      return questions.filter(q => (unit === "all" || q.unit === unit) && (mode === "all" || (mode === "wrong" && wrong.has(q.id)) || (mode === "unmastered" && !correct.has(q.id))));
+    }
+    function updateStats() {
+      const attempts = Object.values(progress.attempts).reduce((a, b) => a + b, 0);
+      const misses = Object.values(progress.misses).reduce((a, b) => a + b, 0);
+      document.getElementById("stat-correct").textContent = progress.correctIds.length + "/" + questions.length;
+      document.getElementById("stat-wrong").textContent = progress.wrongIds.length;
+      document.getElementById("stat-attempts").textContent = attempts;
+      document.getElementById("stat-accuracy").textContent = attempts ? Math.round(((attempts - misses) / attempts) * 100) + "%" : "0%";
+    }
+    function setActiveButtons() {
+      document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      document.querySelectorAll("[data-unit]").forEach(b => b.classList.toggle("active", b.dataset.unit === unit));
+    }
+    function render() {
+      updateStats();
+      setActiveButtons();
+      const items = visible();
+      if (index >= items.length) index = 0;
+      selected = checked ? selected : selected;
+      const quiz = document.getElementById("quiz");
+      if (!items.length) {
+        quiz.innerHTML = '<div class="empty"><div><h2>この条件の問題はありません</h2><p class="muted">「間違いだけ」は、問題を解いて間違えると自動で追加されます。</p><button class="btn primary" id="back-all">全部に戻る</button></div></div>';
+        document.getElementById("back-all").onclick = () => { mode = "all"; index = 0; selected = null; checked = false; render(); };
+        document.getElementById("question-list").innerHTML = "";
+        return;
+      }
+      const q = items[index];
+      quiz.innerHTML = `
+        <div class="quizHead"><div><span class="badge">${q.unit}</span> <span class="muted">${index + 1} / ${items.length}</span></div><span class="muted">ミス ${progress.misses[q.id] || 0} 回</span></div>
+        <div class="body">
+          <div><p class="label">問題</p><h2 class="prompt">${escapeHtml(q.prompt)}</h2></div>
+          <div class="choices">${q.choices.map((choice, i) => choiceHtml(q, choice, i)).join("")}</div>
+          <div class="answer">${checked ? resultHtml(q) : "選択肢を選んでから答え合わせできます。間違えた問題は自動で「間違いだけ」に入ります。"}</div>
+        </div>
+        <div class="quizFoot"><button class="btn" id="prev">前へ</button><div><button class="btn check" id="check" ${!selected || checked ? "disabled" : ""}>答え合わせ</button> <button class="btn primary" id="next">次へ</button></div></div>
+      `;
+      document.querySelectorAll(".choice").forEach(btn => btn.onclick = () => { if (!checked) { selected = btn.dataset.choice; render(); } });
+      document.getElementById("prev").onclick = () => move(-1);
+      document.getElementById("next").onclick = () => move(1);
+      document.getElementById("check").onclick = check;
+      renderList(items);
+    }
+    function choiceHtml(q, choice, i) {
+      let cls = "choice";
+      if (selected === choice) cls += " selected";
+      if (checked && choice === q.answer) cls += " good";
+      if (checked && selected === choice && choice !== q.answer) cls += " bad";
+      return '<button class="' + cls + '" data-choice="' + escapeAttr(choice) + '"><span class="num">' + (i + 1) + '</span>' + escapeHtml(choice) + '</button>';
+    }
+    function resultHtml(q) {
+      const ok = selected === q.answer;
+      return '<strong class="' + (ok ? "ok" : "ng") + '">' + (ok ? "正解" : "不正解") + '</strong><br>正答: ' + escapeHtml(q.answer);
+    }
+    function renderList(items) {
+      document.getElementById("question-list").innerHTML = items.map((q, i) => {
+        const state = progress.wrongIds.includes(q.id) ? "復習" : progress.correctIds.includes(q.id) ? "正解済み" : "未解答";
+        return '<button class="jump ' + (i === index ? "current" : "") + '" data-jump="' + i + '"><strong>' + q.unit + '-' + q.id.split("-")[1] + '</strong> <span class="muted">' + state + '</span></button>';
+      }).join("");
+      document.querySelectorAll(".jump").forEach(btn => btn.onclick = () => { index = Number(btn.dataset.jump); selected = null; checked = false; render(); });
+    }
+    function check() {
+      const q = visible()[index];
+      if (!q || !selected || checked) return;
+      progress.attempts[q.id] = (progress.attempts[q.id] || 0) + 1;
+      if (selected === q.answer) {
+        progress.correctIds = [...new Set([...progress.correctIds, q.id])];
+        progress.wrongIds = progress.wrongIds.filter(id => id !== q.id);
+      } else {
+        progress.wrongIds = [...new Set([...progress.wrongIds, q.id])];
+        progress.misses[q.id] = (progress.misses[q.id] || 0) + 1;
+      }
+      checked = true;
+      save();
+      render();
+    }
+    function move(offset) {
+      const items = visible();
+      index = (index + offset + items.length) % items.length;
+      selected = null;
+      checked = false;
+      render();
+    }
+    function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function escapeAttr(value) { return escapeHtml(value).replace(/"/g, "&quot;"); }
+
+    document.querySelectorAll("[data-mode]").forEach(btn => btn.onclick = () => { mode = btn.dataset.mode; index = 0; selected = null; checked = false; render(); });
+    document.querySelectorAll("[data-unit]").forEach(btn => btn.onclick = () => { unit = btn.dataset.unit; index = 0; selected = null; checked = false; render(); });
+    document.getElementById("reset-wrong").onclick = () => { progress.wrongIds = []; save(); mode = "all"; render(); };
+    document.getElementById("reset-all").onclick = () => { progress = { correctIds: [], wrongIds: [], attempts: {}, misses: {} }; save(); mode = "all"; unit = "all"; index = 0; selected = null; checked = false; render(); };
+    render();
+  </script>
+</body>
+</html>
